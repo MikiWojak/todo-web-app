@@ -53,6 +53,7 @@ public class TodoItemsController : ControllerBase
         }
 
         var todoItem = await _context.TodoItems.FindAsync(id);
+
         if (todoItem == null)
         {
             return NotFound();
@@ -87,6 +88,7 @@ public class TodoItemsController : ControllerBase
         };
 
         _context.TodoItems.Add(todoItem);
+
         await _context.SaveChangesAsync();
 
         return CreatedAtAction(
@@ -101,12 +103,14 @@ public class TodoItemsController : ControllerBase
     public async Task<IActionResult> DeleteTodoItem(long id)
     {
         var todoItem = await _context.TodoItems.FindAsync(id);
+
         if (todoItem == null)
         {
             return NotFound();
         }
 
         _context.TodoItems.Remove(todoItem);
+        
         await _context.SaveChangesAsync();
 
         return NoContent();
